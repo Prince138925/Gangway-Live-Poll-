@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gangway Live Poll</title>
+
+    <!-- Flask CSS Connection -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="app">
+
+    <header>
+        <div>
+            <small>GYAN GANGWAY</small>
+            <h1>LIVE POLL RANKING</h1>
+        </div>
+        <b id="badge">NOT CONNECTED</b>
+    </header>
+
+    <section>
+        <h2>1. YOUTUBE LIVE CONNECTION</h2>
+
+        <input
+            id="url"
+            type="text"
+            placeholder="Paste YouTube Live Video Link"
+        >
+
+        <button id="connect">CONNECT</button>
+
+        <p id="msg">YouTube Live Link डालकर Connect करें।</p>
+    </section>
+
+    <section>
+        <h2>2. CHAT READING CONTROL</h2>
+
+        <button id="start" disabled>
+            START CHAT READING
+        </button>
+
+        <button id="stop" disabled>
+            STOP CHAT READING
+        </button>
+
+        <label>
+            Top Students:
+
+            <select id="top">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option selected>5</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>9</option>
+                <option>10</option>
+            </select>
+        </label>
+
+        <p id="state">CHAT READING: STOPPED</p>
+
+        <p>
+            केवल A, B, C, D जवाब पढ़े जाएंगे।
+            हर विद्यार्थी का पहला जवाब गिना जाएगा।
+        </p>
+    </section>
+
+    <section>
+        <h2>3. LIVE ANSWER COUNT</h2>
+
+        <div class="grid" id="counts">
+            <div>A <strong>0</strong></div>
+            <div>B <strong>0</strong></div>
+            <div>C <strong>0</strong></div>
+            <div>D <strong>0</strong></div>
+        </div>
+
+        <h2>4. SELECT CORRECT ANSWER</h2>
+
+        <div class="grid choices">
+            <button data-a="A">A</button>
+            <button data-a="B">B</button>
+            <button data-a="C">C</button>
+            <button data-a="D">D</button>
+        </div>
+
+        <p id="result">
+            Question complete होने पर सही विकल्प चुनें।
+        </p>
+    </section>
+
+    <section>
+        <h2>5. FIRST CORRECT STUDENTS</h2>
+
+        <ol id="winners">
+            <li>Ranking यहाँ दिखाई देगी।</li>
+        </ol>
+
+        <button id="reset">
+            NEXT QUESTION / RESET
+        </button>
+
+        <button id="demo">
+            TRY DEMO DATA
+        </button>
+    </section>
+
+    <footer>
+        Gangway Live Poll
+    </footer>
+
+</main>
+
+<!-- Flask JavaScript Connection -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
